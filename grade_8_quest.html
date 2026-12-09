@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="km" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>រៀនថ្នាក់ទី៨ - Grade 8 Quest Web Portal</title>
+  <!-- Google Fonts: Kantumruy Pro & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            khmer: ['"Kantumruy Pro"', '"Battambang"', 'sans-serif'],
+            sans: ['"Poppins"', '"Kantumruy Pro"', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#060a13',
+            cardDark: '#0f172a',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060a13;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 88% 25%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(139, 92, 246, 0.10) 0%, transparent 45%);
+      color: #f8fafc;
+      font-family: 'Kantumruy Pro', 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(6, 10, 19, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.16);
+    }
+
+    .glass-box {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .neon-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .neon-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(52, 211, 153, 0.6);
+      box-shadow: 0 16px 36px rgba(16, 185, 129, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 0 #047857, 0 8px 20px rgba(16, 185, 129, 0.35);
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #047857, 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .quiz-option {
+      background: rgba(30, 41, 59, 0.85);
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.95);
+      transition: all 0.18s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: #34d399;
+      background: rgba(30, 41, 59, 1);
+      transform: translateX(4px);
+    }
+
+    .opt-correct {
+      background: rgba(16, 185, 129, 0.22) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 4px 0 #047857, 0 0 16px rgba(16, 185, 129, 0.35) !important;
+    }
+
+    .opt-wrong {
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: #ef4444 !important;
+      box-shadow: 0 4px 0 #b91c1c, 0 0 16px rgba(239, 68, 68, 0.35) !important;
+      animation: shake 0.38s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP WEBSITE HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" onclick="showSection('landing')" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-emerald-500/25">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div>
+          <span class="text-base sm:text-lg font-extrabold text-white tracking-tight block leading-none">រៀនថ្នាក់ទី៨</span>
+          <span class="text-[11px] font-sans font-semibold text-emerald-400">Grade 8 Quest Portal</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <button onclick="showSection('landing')" class="hover:text-emerald-400 transition">ទំព័រដើម</button>
+        <a href="#subjects-section" onclick="showSection('landing')" class="hover:text-emerald-400 transition">មុខវិជ្ជាទាំង ៤</a>
+        <a href="#apk-guide-section" onclick="showSection('landing')" class="hover:text-emerald-400 transition">របៀបបង្កើត APK</a>
+      </nav>
+
+      <!-- Live Student HUD Stats -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Level & XP -->
+        <div class="hidden sm:flex items-center gap-2 bg-slate-900/90 border border-emerald-500/30 px-3 py-1.5 rounded-xl">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center" id="nav-level">1</span>
+          <div class="text-xs">
+            <span class="text-emerald-400 font-bold" id="nav-xp">0 XP</span>
+          </div>
+        </div>
+
+        <!-- Coins -->
+        <div class="flex items-center gap-1.5 bg-slate-900/90 border border-amber-500/30 px-2.5 sm:px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-coins text-amber-400 text-xs"></i>
+          <span id="nav-coins" class="text-xs font-bold text-amber-300">50</span>
+        </div>
+
+        <!-- Hearts -->
+        <div class="flex items-center gap-1.5 bg-slate-900/90 border border-rose-500/30 px-2.5 sm:px-3 py-1.5 rounded-xl">
+          <i class="fa-solid fa-heart text-rose-500 text-xs animate-pulse"></i>
+          <span id="nav-lives" class="text-xs font-bold text-rose-300">5</span>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button onclick="toggleAudio()" class="w-9 h-9 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition" title="បិទ/បើកសំឡេង">
+          <i id="audio-icon" class="fa-solid fa-volume-high text-xs text-emerald-400"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WEBSITE CONTENT ==================== -->
+  <main id="top" class="flex-1">
+
+    <!-- 1. LANDING & SUBJECTS VIEW -->
+    <div id="view-landing" class="space-y-16 pb-16">
+
+      <!-- Hero Section -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12">
+        <div class="glass-box rounded-3xl p-6 sm:p-10 border border-emerald-500/25 relative overflow-hidden">
+          <div class="absolute -right-20 -top-20 w-72 h-72 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>កម្មវិធីសិក្សាថ្នាក់ទី៨ តាមសៀវភៅក្រសួងអប់រំ យុវជន និងកីឡា</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                រៀនថ្នាក់ទី៨ បែបលេងហ្គេម <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 block sm:inline">សប្បាយ និងឆាប់ចេះ!</span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                អនុវត្តលំហាត់គណិតវិទ្យា រូបវិទ្យា គីមីវិទ្យា ជីវវិទ្យា និងប្រវត្តិវិទ្យា-ភូមិវិទ្យា តាមរយៈប្រព័ន្ធសំណួរចម្លើយឆ្លាតវៃ សន្សំពិន្ទុ XP ដោះសោដំណាក់កាល និងអាចបំប្លែងជាកម្មវិធី Android APK បានយ៉ាងងាយស្រួល។
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <a href="#subjects-section" class="px-6 py-3.5 rounded-2xl btn-primary text-slate-950 font-extrabold text-sm flex items-center gap-2">
+                  <i class="fa-solid fa-play"></i>
+                  <span>ចាប់ផ្តើមរៀនឥឡូវនេះ</span>
+                </a>
+                <button onclick="refillHearts()" class="px-5 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-800 text-rose-300 border border-rose-500/40 font-bold text-sm flex items-center gap-2 transition">
+                  <i class="fa-solid fa-heart-circle-plus"></i>
+                  <span>បំពេញបេះដូង (20 Coins)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Stats Dashboard Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-slate-900/90 border border-slate-700/80 rounded-3xl p-6 space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-extrabold text-xl" id="hero-level-badge">
+                      1
+                    </div>
+                    <div>
+                      <div class="text-xs text-slate-400">ឋានៈសិស្សបច្ចុប្បន្ន</div>
+                      <div class="text-base font-bold text-white" id="hero-rank-title">សិស្សពូកែថ្នាក់ទី៨</div>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-bold border border-emerald-500/30" id="hero-xp-text">
+                    0 XP
+                  </span>
+                </div>
+
+                <!-- XP Bar -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-xs text-slate-400">
+                    <span>វឌ្ឍនភាពទៅកម្រិតបន្ទាប់</span>
+                    <span id="hero-xp-percent">0%</span>
+                  </div>
+                  <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5 border border-slate-700">
+                    <div id="hero-xp-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                  </div>
+                </div>
+
+                <!-- Mini Metrics -->
+                <div class="grid grid-cols-3 gap-2.5 pt-1 text-center">
+                  <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+                    <div class="text-lg font-extrabold text-emerald-400" id="stat-completed-stages">0</div>
+                    <div class="text-[11px] text-slate-400">វគ្គឆ្លងផុត</div>
+                  </div>
+                  <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+                    <div class="text-lg font-extrabold text-sky-400" id="stat-total-correct">0</div>
+                    <div class="text-[11px] text-slate-400">ឆ្លើយត្រូវសរុប</div>
+                  </div>
+                  <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+                    <div class="text-lg font-extrabold text-amber-400" id="stat-coins">50</div>
+                    <div class="text-[11px] text-slate-400">កាក់ Coins</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subjects Section -->
+      <section id="subjects-section" class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2.5">
+              <i class="fa-solid fa-layer-group text-emerald-400"></i>
+              <span>ជ្រើសរើសមុខវិជ្ជាសិក្សា</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">ចុចលើមុខវិជ្ជានីមួយៗដើម្បីជ្រើសរើសជំពូក និងដំណាក់កាលលេងហ្គេម</p>
+          </div>
+          <button onclick="confirmResetData()" class="self-start sm:self-auto text-xs text-rose-400 hover:text-rose-300 underline">
+            <i class="fa-solid fa-rotate-left mr-1"></i> កំណត់ទិន្នន័យឡើងវិញ
+          </button>
+        </div>
+
+        <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+
+      <!-- APK Conversion Guide Section -->
+      <section id="apk-guide-section" class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="glass-box rounded-3xl p-6 sm:p-8 border border-sky-500/25 space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-400 border border-sky-500/30 flex items-center justify-center text-xl">
+              <i class="fa-brands fa-android"></i>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white">របៀបបំប្លែងគេហទំព័រនេះទៅជាកម្មវិធី Android APK</h2>
+              <p class="text-xs text-slate-400">អ្នកអាចដំឡើងគេហទំព័រនេះលើទូរស័ព្ទ Android ដូច App ពិតៗ (Offline/Online)</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs">ជំហានទី ១</span>
+              <h3 class="font-bold text-white">រក្សាទុកឯកសារ HTML</h3>
+              <p class="text-slate-400 leading-relaxed">ទាញយក ឬរក្សាទុកកូដគេហទំព័រនេះជាឯកសារឈ្មោះ <code class="text-emerald-300">index.html</code> នៅក្នុង Folder មួយលើកុំព្យូទ័រ ឬទូរស័ព្ទរបស់អ្នក។</p>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-bold text-xs">ជំហានទី ២</span>
+              <h3 class="font-bold text-white">ប្រើកម្មវិធី Website 2 APK / Capacitor</h3>
+              <p class="text-slate-400 leading-relaxed">ប្រើកម្មវិធី <strong>Website 2 APK Builder</strong> (Windows) ឬ <strong>WebIntoApp</strong> ដោយជ្រើសរើសយក Local HTML Folder ដែលមាន <code class="text-sky-300">index.html</code>។</p>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-xs">ជំហានទី ៣</span>
+              <h3 class="font-bold text-white">Generate & Install APK</h3>
+              <p class="text-slate-400 leading-relaxed">ដាក់ឈ្មោះ App ថា <strong>"រៀនថ្នាក់ទី៨"</strong> រួចចុច <strong>Build APK</strong> ដើម្បីទទួលបានឯកសារ <code class="text-amber-300">.apk</code> សម្រាប់ដំឡើងលើទូរស័ព្ទ Android។</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. STAGE SELECTION VIEW -->
+    <div id="view-stages" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-up">
+      <div class="flex items-center justify-between gap-4">
+        <button onclick="showSection('landing')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-700 flex items-center gap-2 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>ត្រឡប់ទៅមុខវិជ្ជា</span>
+        </button>
+        <span id="stage-counter-pill" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+          0/0 វគ្គឆ្លងផុត
+        </span>
+      </div>
+
+      <div class="glass-box rounded-3xl p-6 border border-emerald-500/25 flex items-center gap-4">
+        <div id="stage-header-icon" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-2xl shadow-lg">
+          <i class="fa-solid fa-book"></i>
+        </div>
+        <div>
+          <h2 id="stage-header-title" class="text-xl sm:text-2xl font-extrabold text-white">មុខវិជ្ជា</h2>
+          <p id="stage-header-sub" class="text-xs sm:text-sm text-emerald-400 font-sans">Subject Description</p>
+        </div>
+      </div>
+
+      <div id="stages-container" class="space-y-3.5">
+        <!-- Stages injected dynamically -->
+      </div>
+    </div>
+
+    <!-- 3. INTERACTIVE QUIZ GAME ARENA VIEW -->
+    <div id="view-quiz" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6 animate-fade-up">
+      <!-- Top Quiz Bar -->
+      <div class="glass-box rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="confirmExitQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-xmark"></i> បោះបង់
+          </button>
+
+          <div id="quiz-streak-pill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold animate-bounce">
+            <i class="fa-solid fa-bolt text-amber-400"></i>
+            <span id="quiz-streak-text">Combo x2!</span>
+          </div>
+
+          <div class="text-xs sm:text-sm font-bold text-slate-200 bg-slate-900 px-3.5 py-1.5 rounded-xl border border-slate-700">
+            សំណួរទី <span id="quiz-q-num" class="text-emerald-400">1</span> / <span id="quiz-q-total">5</span>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden p-0.5 border border-slate-700">
+          <div id="quiz-progress" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Box -->
+      <div class="glass-box rounded-3xl p-6 sm:p-8 border border-emerald-500/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="quiz-subject-tag" class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            មេរៀនថ្នាក់ទី៨
+          </span>
+          <span class="text-xs font-bold text-amber-300">
+            <i class="fa-solid fa-star mr-1"></i> +15 XP
+          </span>
+        </div>
+
+        <h3 id="quiz-question-km" class="text-lg sm:text-2xl font-bold text-white leading-relaxed pt-1">
+          សំណួរ...
+        </h3>
+        <p id="quiz-question-en" class="text-xs sm:text-sm text-slate-400 font-sans italic">
+          Question hint...
+        </p>
+      </div>
+
+      <!-- 4 Options -->
+      <div id="quiz-options" class="grid grid-cols-1 gap-3">
+        <!-- Options injected here -->
+      </div>
+
+      <!-- Instant Explanation Drawer -->
+      <div id="quiz-feedback" class="hidden glass-box rounded-2xl p-5 border-l-4 border-emerald-400 space-y-3 animate-fade-up">
+        <div class="flex items-center justify-between">
+          <div id="quiz-fb-title" class="font-bold text-base text-emerald-400 flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i> ត្រឹមត្រូវ!
+          </div>
+          <span id="quiz-fb-reward" class="text-xs font-bold text-amber-300">+15 XP</span>
+        </div>
+        <p id="quiz-fb-explanation" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+          ការពន្យល់...
+        </p>
+        <button id="quiz-next-btn" onclick="handleNextQuestion()" class="w-full py-3.5 rounded-xl btn-primary text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2">
+          <span>សំណួរបន្ទាប់ (Next Question)</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. STAGE VICTORY / RESULT SUMMARY VIEW -->
+    <div id="view-result" class="hidden max-w-lg mx-auto px-4 sm:px-6 py-12 animate-fade-up">
+      <div class="glass-box rounded-3xl p-8 border border-emerald-500/35 text-center space-y-6">
+        <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 text-4xl shadow-xl shadow-emerald-500/25">
+          <i id="res-icon" class="fa-solid fa-trophy"></i>
+        </div>
+
+        <div class="space-y-1">
+          <h2 id="res-title" class="text-2xl sm:text-3xl font-extrabold text-white">អបអរសាទរ! ជោគជ័យ</h2>
+          <p id="res-subtitle" class="text-xs sm:text-sm text-emerald-400 font-sans">Stage Completed Successfully</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+            <div class="text-xs text-slate-400">ពិន្ទុ XP</div>
+            <div id="res-xp" class="text-lg font-extrabold text-emerald-400 mt-1">+0</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+            <div class="text-xs text-slate-400">កាក់ Coins</div>
+            <div id="res-coins" class="text-lg font-extrabold text-amber-400 mt-1">+0</div>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5">
+            <div class="text-xs text-slate-400">ភាពត្រឹមត្រូវ</div>
+            <div id="res-accuracy" class="text-lg font-extrabold text-sky-400 mt-1">0%</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <button onclick="returnToSubjectStages()" class="w-full py-3.5 rounded-2xl btn-primary text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-list-check"></i>
+            <span>ត្រឡប់ទៅបញ្ជីដំណាក់កាល</span>
+          </button>
+          <button onclick="showSection('landing')" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 transition">
+            ត្រឡប់ទៅទំព័រដើម
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/80 py-6 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-emerald-400">រៀនថ្នាក់ទី៨ (Grade 8 Quest)</span>
+        <span>• កម្មវិធីសិក្សាបែបហ្គេមសម្រាប់សិស្សកម្ពុជា</span>
+      </div>
+      <div>គណិតវិទ្យា • រូបវិទ្យា-គីមីវិទ្យា • ជីវវិទ្យា • ប្រវត្តិវិទ្យា-ភូមិវិទ្យា</div>
+    </div>
+  </footer>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Custom Modal Dialog (Replaces native alert/confirm) -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-box rounded-3xl p-6 max-w-sm w-full border border-emerald-500/30 text-center space-y-4 animate-fade-up">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center text-xl">
+        <i class="fa-solid fa-circle-info"></i>
+      </div>
+      <h3 id="modal-title" class="text-lg font-bold text-white">ជូនដំណឹង</h3>
+      <p id="modal-msg" class="text-xs sm:text-sm text-slate-300 leading-relaxed">សារជូនដំណឹង...</p>
+      <div class="flex gap-3 pt-2">
+        <button id="modal-cancel" onclick="hideModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-bold border border-slate-700">
+          បោះបង់
+        </button>
+        <button id="modal-confirm" class="flex-1 py-2.5 rounded-xl btn-primary text-slate-950 text-xs sm:text-sm font-extrabold">
+          យល់ព្រម
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. GRADE 8 CURRICULUM DATA (MATH, PHYSICS/CHEM, BIOLOGY, SOCIAL STUDIES)
+       ========================================================================== */
+    const SUBJECTS_DB = [
+      {
+        id: 'math',
+        titleKm: 'គណិតវិទ្យា (Mathematics)',
+        subtitle: 'ចំនួនសនិទាន ស្វ័យគុណ និងពិជគណិតថ្នាក់ទី៨',
+        icon: 'fa-square-root-variable',
+        gradient: 'from-emerald-500 to-teal-600',
+        stages: [
+          {
+            id: 'math_s1',
+            titleKm: 'ជំពូកទី១ • វគ្គទី១៖ ការបូក និងដកចំនួនសនិទាន',
+            titleEn: 'Ch 1 • Stage 1: Adding & Subtracting Rational Numbers',
+            questions: [
+              {
+                qKm: 'គណនាផលបូក៖ (-2/3) + 1/3 តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: (-2/3) + 1/3',
+                options: ['-1/3', '1/3', '-3/3', '3/6'],
+                correct: 0,
+                explanation: 'ប្រភាគមានភាគបែងដូចគ្នា (3)៖ (-2 + 1) / 3 = -1/3។'
+              },
+              {
+                qKm: 'គណនា៖ 3/7 + (-5/7) តើស្មើនឹងប្រភាគណា?',
+                qEn: 'Calculate: 3/7 + (-5/7)',
+                options: ['8/7', '-2/7', '2/7', '-8/14'],
+                correct: 1,
+                explanation: 'រក្សាភាគបែង 7 រួចបូកភាគយក៖ 3 + (-5) = -2 ដូចនេះចម្លើយគឺ -2/7។'
+              },
+              {
+                qKm: 'គណនា៖ (-4/9) + (-2/9) តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: (-4/9) + (-2/9)',
+                options: ['-2/9', '6/9', '-2/3', '-6/18'],
+                correct: 2,
+                explanation: '(-4 - 2) / 9 = -6/9។ សម្រួលភាគយក និងភាគបែងនឹង 3 បាន -2/3។'
+              },
+              {
+                qKm: 'គណនាផលដក៖ 1/4 - 3/4 តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: 1/4 - 3/4',
+                options: ['1/2', '-1/2', '-2/8', '2/4'],
+                correct: 1,
+                explanation: '(1 - 3) / 4 = -2/4។ សម្រួលនឹង 2 យើងបាន -1/2។'
+              },
+              {
+                qKm: 'គណនា៖ (-2/5) - (-4/5) តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: (-2/5) - (-4/5)',
+                options: ['-6/5', '2/5', '-2/5', '6/5'],
+                correct: 1,
+                explanation: 'ដកចំនួនអវិជ្ជមានស្មើនឹងបូកចំនួនផ្ទុយ៖ (-2/5) + 4/5 = 2/5។'
+              },
+              {
+                qKm: 'ប្រៀបធៀបចំនួនសនិទាន៖ -3/4 [ ? ] -1/2 តើត្រូវដាក់សញ្ញាអ្វី?',
+                qEn: 'Compare: -3/4 [ ? ] -1/2',
+                options: ['< (តូចជាង)', '> (ធំជាង)', '= (ស្មើ)', 'មិនអាចប្រៀបធៀបបាន'],
+                correct: 0,
+                explanation: 'តម្រូវភាគបែងរួម 4៖ -1/2 = -2/4។ ដោយ -3 < -2 នាំឱ្យ -3/4 < -1/2។'
+              }
+            ]
+          },
+          {
+            id: 'math_s2',
+            titleKm: 'ជំពូកទី១ • វគ្គទី២៖ ការគុណ ចែក និងចំណោទចំនួនសនិទាន',
+            titleEn: 'Ch 1 • Stage 2: Multiplying & Dividing Rational Numbers',
+            questions: [
+              {
+                qKm: 'គណនាផលគុណ៖ (-2/5) × 3/4 តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: (-2/5) × 3/4',
+                options: ['-3/10', '3/10', '-6/9', '-5/9'],
+                correct: 0,
+                explanation: '(-2 × 3) / (5 × 4) = -6/20។ សម្រួលនឹង 2 បាន -3/10។'
+              },
+              {
+                qKm: 'គណនាផលគុណ៖ (-3/7) × (-14/9) តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: (-3/7) × (-14/9)',
+                options: ['-2/3', '2/3', '42/63', '-6/7'],
+                correct: 1,
+                explanation: 'អវិជ្ជមាន × អវិជ្ជមាន = វិជ្ជមាន៖ (3 × 14) / (7 × 9) = 2/3។'
+              },
+              {
+                qKm: 'គណនាផលចែក៖ (-3/4) ÷ 3/8 តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: (-3/4) ÷ 3/8',
+                options: ['-2', '2', '-9/32', '-1/2'],
+                correct: 0,
+                explanation: 'គុណនឹងចម្រាស់នៃប្រភាគទី២៖ (-3/4) × (8/3) = -24/12 = -2។'
+              },
+              {
+                qKm: 'គណនា៖ (-7/8) ÷ (-21/16) តើស្មើប៉ុន្មាន?',
+                qEn: 'Calculate: (-7/8) ÷ (-21/16)',
+                options: ['-2/3', '2/3', '3/2', '-3/2'],
+                correct: 1,
+                explanation: '(-7/8) × (-16/21) = (1/1) × (2/3) = 2/3។'
+              },
+              {
+                qKm: 'ចំណោទ៖ សិស្សម្នាក់ដើរបាន 3/4 km ក្នុងរយៈពេល 1/2 h។ តើគាត់ដើរដោយល្បឿនប៉ុន្មាន km/h?',
+                qEn: 'A student walks 3/4 km in 1/2 h. Find the speed in km/h:',
+                options: ['3/8 km/h', '1.5 km/h (ឬ 3/2)', '2/3 km/h', '2.5 km/h'],
+                correct: 1,
+                explanation: 'រូបមន្តល្បឿន v = d ÷ t = (3/4) ÷ (1/2) = (3/4) × 2 = 3/2 = 1.5 km/h។'
+              }
+            ]
+          },
+          {
+            id: 'math_s3',
+            titleKm: 'ជំពូកទី២ • វគ្គទី៣៖ ស្វ័យគុណ និងសញ្ញាណវិទ្យាសាស្ត្រ',
+            titleEn: 'Ch 2 • Stage 3: Exponents & Scientific Notation',
+            questions: [
+              {
+                qKm: 'សរសេរជាស្វ័យគុណមានគោលតែមួយ៖ 2³ × 2⁴ តើស្មើនឹងមួយណា?',
+                qEn: 'Write as a single power: 2³ × 2⁴',
+                options: ['2⁷', '2¹²', '4⁷', '4¹²'],
+                correct: 0,
+                explanation: 'តាមរូបមន្ត aᵐ × aⁿ = aᵐ⁺ⁿ ៖ 2³ × 2⁴ = 2³⁺⁴ = 2⁷។'
+              },
+              {
+                qKm: 'សម្រួលស្វ័យគុណនៃស្វ័យគុណ៖ (3²)⁴ តើស្មើនឹងមួយណា?',
+                qEn: 'Simplify (3²)⁴:',
+                options: ['3⁶', '3⁸', '3¹⁶', '9⁴'],
+                correct: 1,
+                explanation: 'តាមរូបមន្ត (aᵐ)ⁿ = aᵐˣⁿ ៖ (3²)⁴ = 3²ˣ⁴ = 3⁸។'
+              },
+              {
+                qKm: 'សរសេរជាស្វ័យគុណមាននិទស្សន្តវិជ្ជមាន៖ (2/3)⁻² តើស្មើនឹងមួយណា?',
+                qEn: 'Write with a positive exponent: (2/3)⁻²',
+                options: ['(3/2)²', '-(2/3)²', '(2/3)²', '2/9'],
+                correct: 0,
+                explanation: 'តាមរូបមន្ត (a/b)⁻ⁿ = (b/a)ⁿ ដូចនេះ (2/3)⁻² = (3/2)² = 9/4។'
+              },
+              {
+                qKm: 'សរសេរ 450,000 ជាសញ្ញាណវិទ្យាសាស្ត្រ (ទម្រង់ a × 10ⁿ)៖',
+                qEn: 'Write 450,000 in scientific notation:',
+                options: ['45 × 10⁴', '4.5 × 10⁵', '0.45 × 10⁶', '4.5 × 10⁻⁵'],
+                correct: 1,
+                explanation: 'រំកិលក្បៀសទៅឆ្វេង 5 ខ្ទង់ដើម្បីបាន 1 ≤ a < 10 ៖ 450,000 = 4.5 × 10⁵។'
+              },
+              {
+                qKm: 'សរសេរ 0.00032 ជាសញ្ញាណវិទ្យាសាស្ត្រ៖',
+                qEn: 'Write 0.00032 in scientific notation:',
+                options: ['3.2 × 10⁻⁴', '3.2 × 10⁴', '32 × 10⁻⁵', '0.32 × 10⁻³'],
+                correct: 0,
+                explanation: 'រំកិលក្បៀសទៅស្តាំ 4 ខ្ទង់ (និទស្សន្តអវិជ្ជមាន)៖ 0.00032 = 3.2 × 10⁻⁴។'
+              },
+              {
+                qKm: 'សម្រួលកន្សោមស្វ័យគុណ៖ (2⁵ × 2³) ÷ 2⁴ តើស្មើប៉ុន្មាន?',
+                qEn: 'Simplify: (2⁵ × 2³) ÷ 2⁴',
+                options: ['2⁴ (ឬ 16)', '2¹²', '2² (ឬ 4)', '2⁸'],
+                correct: 0,
+                explanation: 'ភាគយក៖ 2⁵⁺³ = 2⁸។ រួចចែកនឹង 2⁴៖ 2⁸⁻⁴ = 2⁴ = 16។'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'physics',
+        titleKm: 'រូបវិទ្យា និងគីមីវិទ្យា (Science)',
+        subtitle: 'ល្បឿន វ៉ិចទ័រល្បឿន និងមូលដ្ឋានគីមីវិទ្យា',
+        icon: 'fa-atom',
+        gradient: 'from-sky-500 to-indigo-600',
+        stages: [
+          {
+            id: 'phys_s1',
+            titleKm: 'មេរៀនទី១ • វគ្គទី១៖ ចលនា ល្បឿន និងវ៉ិចទ័រល្បឿន',
+            titleEn: 'Lesson 1 • Stage 1: Motion, Speed & Velocity Vector',
+            questions: [
+              {
+                qKm: 'ដូចម្តេចដែលហៅថា ចលនា និងតម្រុយនៃចលនា?',
+                qEn: 'What are Motion and Reference Frame?',
+                options: [
+                  'ចលនា គឺជាការផ្លាស់ប្តូរទីតាំងនៃអង្គធាតុធៀបនឹងតម្រុយ (អង្គធាតុនឹងថ្កល់)',
+                  'ចលនា គឺជាភាពនឹងថ្កល់របស់អង្គធាតុគ្រប់ពេលវេលា',
+                  'តម្រុយ គឺជាល្បឿនអតិបរមារបស់រថយន្ត',
+                  'ចលនា មិនត្រូវការតម្រុយសម្រាប់ប្រៀបធៀបទេ'
+                ],
+                correct: 0,
+                explanation: 'អង្គធាតុមួយមានចលនាកាលណាវាផ្លាស់ប្តូរទីតាំងតាមពេលធៀបនឹងអង្គធាតុមួយទៀតដែលគេជ្រើសរើសជាគោល ហៅថា «តម្រុយ»។'
+              },
+              {
+                qKm: 'តើប្រវែងចរ និងបម្លាស់ទីខុសគ្នាដូចម្តេច?',
+                qEn: 'How do Distance and Displacement differ?',
+                options: [
+                  'ប្រវែងចរគិតតែពីទីតាំងដើម និងស្រេច ឯបម្លាស់ទីគិតប្រវែងផ្លូវទាំងអស់',
+                  'ប្រវែងចរជាប្រវែងសរុបតាមគន្លងចលនា (ស្កាលែ) ឯបម្លាស់ទីជាប្រវែងប្តូរទីតាំងត្រង់ពីដើមដល់ស្រេច (វ៉ិចទ័រ)',
+                  'ប្រវែងចរ និងបម្លាស់ទីមានន័យដូចគ្នាទាំងស្រុង',
+                  'បម្លាស់ទីតែងតែធំជាងប្រវែងចរជានិច្ច'
+                ],
+                correct: 1,
+                explanation: 'ឧទាហរណ៍៖ ដើរទៅមុខ 4m រួចត្រឡប់ក្រោយ 1m នោះប្រវែងចរ = 5m ប៉ុន្តែបម្លាស់ទី = 3m។'
+              },
+              {
+                qKm: 'តើល្បឿនមធ្យម និងល្បឿនខណៈខុសគ្នាដូចម្តេច?',
+                qEn: 'Difference between Average Speed and Instantaneous Speed:',
+                options: [
+                  'ល្បឿនមធ្យមគិតក្នុងរយៈពេលណាមួយ (v = d/t) ឯល្បឿនខណៈជាល្បឿននៅខណៈពេលជាក់លាក់ណាមួយ',
+                  'ល្បឿនខណៈគិតលើផ្លូវទាំងមូល ឯល្បឿនមធ្យមមើលលើកុងទ័ររថយន្ត',
+                  'ល្បឿនមធ្យមមានខ្នាត m/s ឯល្បឿនខណៈគ្មានខ្នាត',
+                  'ទាំងពីរនេះគ្មានភាពខុសគ្នាទេ'
+                ],
+                correct: 0,
+                explanation: 'ល្បឿនខណៈគឺជាល្បឿននៅខណៈពេលណាមួយជាក់លាក់ (ដូចជាលេខលើកុងទ័ររថយន្ត) រីឯល្បឿនមធ្យមគិតលើចម្ងាយ និងរយៈពេលសរុប។'
+              },
+              {
+                qKm: 'តើកត្តាអ្វីខ្លះដែលធ្វើឱ្យវ៉ិចទ័រល្បឿនប្រែប្រួល?',
+                qEn: 'What factors cause the Velocity Vector to change?',
+                options: [
+                  'ការប្តូរតម្លៃល្បឿន ឬការប្តូរទិសដៅចលនា (ឬទាំងពីរ)',
+                  'ប្រែប្រួលតែពេលរថយន្តឈប់ស្ងៀមប៉ុណ្ណោះ',
+                  'ការប្តូរទិសដៅដោយរក្សាល្បឿនដដែល មិនធ្វើឱ្យវ៉ិចទ័រល្បឿនប្រែប្រួលទេ',
+                  'អាស្រ័យលើពណ៌របស់អង្គធាតុ'
+                ],
+                correct: 0,
+                explanation: 'វ៉ិចទ័រល្បឿនប្រែប្រួលកាលណាអាំងតង់ស៊ីតេ (តម្លៃល្បឿន) ប្រែប្រួល ឬទិសដៅនៃចលនាប្រែប្រួល។'
+              }
+            ]
+          },
+          {
+            id: 'phys_s2',
+            titleKm: 'មេរៀនទី១ • វគ្គទី២៖ លំហាត់គណនាល្បឿន និងសំទុះ',
+            titleEn: 'Lesson 1 • Stage 2: Speed & Acceleration Problems',
+            questions: [
+              {
+                qKm: 'រថយន្តមួយបើកបរបានចម្ងាយ 500 m ក្នុងរយៈពេល 20 s។ គណនាល្បឿនមធ្យមរបស់រថយន្ត៖',
+                qEn: 'A car travels 500 m in 20 s. Calculate its average speed:',
+                options: ['20 m/s', '25 m/s', '100 m/s', '10,000 m/s'],
+                correct: 1,
+                explanation: 'តាមរូបមន្ត v = d / t = 500 m / 20 s = 25 m/s។'
+              },
+              {
+                qKm: 'អ្នកជិះកង់ម្នាក់ធ្វើដំណើរដោយល្បឿនមធ្យម 5 m/s។ គណនារយៈពេលធ្វើដំណើរបានចម្ងាយ 150 m៖',
+                qEn: 'A cyclist travels at 5 m/s. Find the time to cover 150 m:',
+                options: ['25 s', '30 s', '750 s', '15 s'],
+                correct: 1,
+                explanation: 'តាមរូបមន្ត t = d / v = 150 m / 5 m/s = 30 s។'
+              },
+              {
+                qKm: 'កណ្តុរនៅពីមុខឆ្មា 3 m រត់ដោយល្បឿន 2 m/s។ ឆ្មារត់ដេញដោយល្បឿន 3 m/s។ តើឆ្មារត់ប៉ុន្មានវិនាទីទើបទាន់កណ្តុរ?',
+                qEn: 'Mouse is 3 m ahead at 2 m/s; cat chases at 3 m/s. Time to catch mouse:',
+                options: ['1 s', '2 s', '3 s', '6 s'],
+                correct: 2,
+                explanation: 'ក្នុង 1 វិនាទី ឆ្មាចូលជិតកណ្តុរបាន 3 - 2 = 1 m។ ដូចនេះត្រូវប្រើពេល t = 3 / (3 - 2) = 3 s។'
+              },
+              {
+                qKm: 'រថយន្តមួយចាប់ផ្តើមចេញដំណើរពីភាពស្ងៀម ដោយសំទុះ 2 m/s²។ តើវាប្រើពេលប៉ុន្មានដើម្បីបានល្បឿន 20 m/s?',
+                qEn: 'A car starts from rest with acceleration 2 m/s². Time to reach 20 m/s:',
+                options: ['5 s', '10 s', '20 s', '40 s'],
+                correct: 1,
+                explanation: 'ពីរូបមន្ត a = (v - v₀)/t ដោយ v₀ = 0 នាំឱ្យ t = v / a = 20 / 2 = 10 s។'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'biology',
+        titleKm: 'ជីវវិទ្យា (Biology)',
+        subtitle: 'សត្វល្អិតលើដំណាំ និងវិធីសាស្ត្រគ្រប់គ្រងសត្វល្អិតចង្រៃ',
+        icon: 'fa-dna',
+        gradient: 'from-amber-500 to-orange-600',
+        stages: [
+          {
+            id: 'bio_s1',
+            titleKm: 'មេរៀនទី១ • វគ្គទី១៖ លក្ខណៈ និងក្រុមសត្វល្អិតលើដំណាំ',
+            titleEn: 'Lesson 1 • Stage 1: Insect Anatomy & 3 Main Groups',
+            questions: [
+              {
+                qKm: 'តើសត្វល្អិតមានតួនាទីសំខាន់ៗអ្វីខ្លះនៅក្នុងធម្មជាតិ និងកសិកម្ម?',
+                qEn: 'What are the key roles of insects in nature and agriculture?',
+                options: [
+                  'ជួយធ្វើដំណើរលម្អងផ្កា កម្ចាត់សត្វល្អិតចង្រៃ និងកាកសំណល់សរីរាង្គ ព្រមទាំងផ្តល់ទឹកឃ្មុំ និងសូត្រ',
+                  'បំផ្លាញដំណាំកសិកម្មទាំងអស់ដោយគ្មានផលប្រយោជន៍អ្វីសោះ',
+                  'បង្កើតទឹកភ្លៀង និងរ៉ែមាសនៅក្នុងដីកសិកម្ម',
+                  'ធ្វើឱ្យដីកសិកម្មរឹងកក និងគ្មានជីជាតិ'
+                ],
+                correct: 0,
+                explanation: 'សត្វល្អិតជួយធ្វើដំណើរលម្អងផ្កា (បង្កកំណើតដំណាំ) កម្ចាត់សត្វល្អិតចង្រៃ បំបែកកាកសំណល់សរីរាង្គ និងផ្តល់ទឹកឃ្មុំ សូត្រ។'
+              },
+              {
+                qKm: 'តើដងខ្លួនខាងក្រៅរបស់សត្វល្អិតពេញវ័យចែកចេញជាប៉ុន្មានផ្នែក? អ្វីខ្លះ?',
+                qEn: 'How many main body segments does an adult insect have?',
+                options: [
+                  '២ ផ្នែក៖ ក្បាល និងពោះ',
+                  '៣ ផ្នែក៖ ក្បាល ទ្រូង និងពោះ',
+                  '៤ ផ្នែក៖ ក្បាល ក ទ្រូង និងកន្ទុយ',
+                  'មានតែ ១ ផ្នែករួមបញ្ចូលគ្នា'
+                ],
+                correct: 1,
+                explanation: 'លក្ខណៈរូបរាងខាងក្រៅរបស់សត្វល្អិតមានដងខ្លួនចែកជា ៣ ផ្នែកច្បាស់លាស់ គឺ ក្បាល ទ្រូង និងពោះ ព្រមទាំងមានជើង ៣ គូ។'
+              },
+              {
+                qKm: 'តើសត្វល្អិតនៅលើដំណាំចែកចេញជាប៉ុន្មានក្រុមធំៗ? អ្វីខ្លះ?',
+                qEn: 'Into how many major groups are crop insects classified?',
+                options: [
+                  '២ ក្រុម៖ សត្វល្អិតហើរ និងសត្វល្អិតវារ',
+                  '៣ ក្រុម៖ សត្វល្អិតមានប្រយោជន៍ សត្វល្អិតចង្រៃ និងសត្វល្អិតអព្យាក្រឹត',
+                  '២ ក្រុម៖ សត្វល្អិតតូច និងសត្វល្អិតធំ',
+                  '៤ ក្រុម៖ សត្វស្លាប ដង្កូវ មមាច និងពីងពាង'
+                ],
+                correct: 1,
+                explanation: 'ចែកជា ៣ ក្រុម៖ ១. សត្វល្អិតមានប្រយោជន៍ (សត្វរំពា/ប៉ារ៉ាស៊ីត) ២. សត្វល្អិតចង្រៃ និង ៣. សត្វល្អិតអព្យាក្រឹត។'
+              },
+              {
+                qKm: 'តើសត្វមួយណាខាងក្រោមជា «សត្វល្អិតមានប្រយោជន៍» ដែលជួយកម្ចាត់សត្វល្អិតចង្រៃ?',
+                qEn: 'Which of the following are beneficial insects?',
+                options: [
+                  'ដង្កូវមូរស្លឹក និងមមាចត្នោត',
+                  'កណ្ដូបសេះ អណ្តើកមាស និងឪម៉ាល់ប៉ារ៉ាស៊ីតតូចៗ',
+                  'ដង្កូវហ្វូង និងស្រឹងជញ្ជក់ស្រូវ',
+                  'ទ្រីប និងដង្កូវស៊ីរូងដើម'
+                ],
+                correct: 1,
+                explanation: 'កណ្ដូបសេះ អណ្តើកមាស កន្ទុំរុយ និងឪម៉ាល់ប៉ារ៉ាស៊ីតតូចៗ ជួយចាប់ស៊ី និងកម្ចាត់សត្វល្អិតចង្រៃលើដំណាំ។'
+              }
+            ]
+          },
+          {
+            id: 'bio_s2',
+            titleKm: 'មេរៀនទី១ • វគ្គទី២៖ របៀបបំផ្លាញ និងវិធីកម្ចាត់សត្វល្អិតទាំង ៥',
+            titleEn: 'Lesson 1 • Stage 2: Crop Damage & 5 Pest Control Methods',
+            questions: [
+              {
+                qKm: 'តើការបំផ្លាញដំណាំដោយសត្វល្អិតចង្រៃមានប៉ុន្មានរបៀប? អ្វីខ្លះ?',
+                qEn: 'How many ways do insect pests damage crops?',
+                options: [
+                  '១ របៀប គឺការស៊ីស្លឹកតែប៉ុណ្ណោះ',
+                  '២ របៀប គឺការបំផ្លាញដោយផ្ទាល់ និងការបំផ្លាញដោយប្រយោល',
+                  '៣ របៀប គឺស៊ីឫស ស៊ីផ្កា និងស៊ីផ្លែ',
+                  'គ្មានការបំផ្លាញដោយប្រយោលទេ'
+                ],
+                correct: 1,
+                explanation: 'ការបំផ្លាញមាន ២ របៀប៖ ដោយផ្ទាល់ (ស៊ីស្លឹក ដើម ផ្លែ ជញ្ជក់រុក្ខរស) និងដោយប្រយោល (ចម្លងមេរោគវីរុស បាក់តេរី)។'
+              },
+              {
+                qKm: 'តើការប្រើប្រាស់សត្រូវធម្មជាតិ (អណ្តើកមាស បក្សី កង្កែប) ដើម្បីកម្ចាត់សត្វល្អិតចង្រៃ ហៅថាវិធីអ្វី?',
+                qEn: 'Using natural enemies to control pests is called:',
+                options: [
+                  'វិធីគីមី (Chemical Control)',
+                  'វិធីជីវសាស្ត្រ (Biological Control)',
+                  'វិធីមេកានិច (Mechanical Control)',
+                  'វិធីច្បាប់ (Legal Control)'
+                ],
+                correct: 1,
+                explanation: 'វិធីជីវសាស្ត្រ គឺការប្រើសត្វល្អិតមានប្រយោជន៍ បក្សី កង្កែប ឬមីក្រូសរីរាង្គដើម្បីកម្ចាត់សត្វល្អិតចង្រៃ។'
+              },
+              {
+                qKm: 'ការភ្ជួររាស់ដី ជ្រើសរើសពូជធន់ ដាំដំណាំឆ្លាស់មុខ និងសម្អាតស្មៅ ស្ថិតក្នុងវិធីកម្ចាត់មួយណា?',
+                qEn: 'Plowing, resistant varieties, crop rotation, and weeding belong to:',
+                options: [
+                  'វិធីដាំដុះ ឬក្សេត្រសាស្ត្រ (Cultural Control)',
+                  'វិធីគីមី (Chemical Control)',
+                  'វិធីច្បាប់ (Legal Control)',
+                  'វិធីមេកានិច (Mechanical Control)'
+                ],
+                correct: 0,
+                explanation: 'វិធីដាំដុះ (ក្សេត្រសាស្ត្រ) ជួយកាត់ផ្តាច់វដ្តជីវិតសត្វល្អិតចង្រៃតាមរយៈការរៀបចំដី និងដាំឆ្លាស់មុខ។'
+              },
+              {
+                qKm: 'ហេតុអ្វីបានជាគេចាត់ទុក «វិធីគីមី» (ការប្រើថ្នាំពុលកសិកម្ម) ជាជម្រើសចុងក្រោយ?',
+                qEn: 'Why is Chemical Control considered a last resort?',
+                options: [
+                  'ព្រោះថ្នាំគីមីមានតម្លៃថោកពេក',
+                  'ព្រោះវាអាចសម្លាប់សត្វល្អិតមានប្រយោជន៍ បំពុលបរិស្ថាន និងប៉ះពាល់សុខភាពមនុស្ស-សត្វ',
+                  'ព្រោះថ្នាំគីមីធ្វើឱ្យដំណាំលូតលាស់លឿនពេក',
+                  'ព្រោះវិធីគីមីមិនអាចសម្លាប់សត្វល្អិតបានទេ'
+                ],
+                correct: 1,
+                explanation: 'វិធីគីមីត្រូវប្រើជាជម្រើសចុងក្រោយ ព្រោះវាបំផ្លាញសត្រូវធម្មជាតិ ធ្វើឱ្យសត្វល្អិតស៊ាំថ្នាំ និងបំពុលបរិស្ថាន។'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'social',
+        titleKm: 'ប្រវត្តិវិទ្យា និងភូមិវិទ្យា (Social Studies)',
+        subtitle: 'អរិយធម៌អង្គរ និងភូមិសាស្ត្រប្រទេសកម្ពុជា',
+        icon: 'fa-earth-asia',
+        gradient: 'from-rose-500 to-pink-600',
+        stages: [
+          {
+            id: 'soc_s1',
+            titleKm: 'វគ្គទី១៖ សម័យអង្គរ និងភូមិសាស្ត្រកម្ពុជា',
+            titleEn: 'Stage 1: Angkor Era & Cambodia Geography',
+            questions: [
+              {
+                qKm: 'តើព្រះមហាក្សត្រអង្គណាដែលបានកសាងប្រាសាទអង្គរវត្ត?',
+                qEn: 'Which Khmer King built Angkor Wat?',
+                options: ['ព្រះបាទជ័យវរ្ម័នទី៧', 'ព្រះបាទសូរ្យវរ្ម័នទី២', 'ព្រះបាទយសោវរ្ម័នទី១', 'ព្រះបាទជ័យវរ្ម័នទី២'],
+                correct: 1,
+                explanation: 'ប្រាសាទអង្គរវត្តត្រូវបានកសាងឡើងនៅដើមសតវត្សរ៍ទី១២ ដោយព្រះបាទសូរ្យវរ្ម័នទី២។'
+              },
+              {
+                qKm: 'តើបឹងទឹកសាបដែលធំជាងគេនៅតំបន់អាស៊ីអាគ្នេយ៍មានឈ្មោះអ្វី?',
+                qEn: 'What is the largest freshwater lake in Southeast Asia?',
+                options: ['បឹងយក្សឡោម', 'បឹងទន្លេសាប', 'បឹងកក់', 'បឹងពារាំង'],
+                correct: 1,
+                explanation: 'បឹងទន្លេសាបនៅប្រទេសកម្ពុជា គឺជាបឹងទឹកសាបធំជាងគេនៅអាស៊ីអាគ្នេយ៍ និងសម្បូរត្រីបំផុត។'
+              },
+              {
+                qKm: 'តើប្រទេសកម្ពុជាមានព្រំប្រទល់ដីគោកជាប់នឹងប្រទេសប៉ុន្មាន?',
+                qEn: 'How many countries share a land border with Cambodia?',
+                options: ['២ ប្រទេស', '៣ ប្រទេស', '៤ ប្រទេស', '៥ ប្រទេស'],
+                correct: 1,
+                explanation: 'កម្ពុជាមានព្រំប្រទល់ដីគោកជាប់នឹង ៣ ប្រទេស៖ ថៃ ឡាវ និងវៀតណាម។'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. WEB AUDIO SOUND EFFECTS (SELF-CONTAINED)
+       ========================================================================== */
+    const AudioEngine = {
+      ctx: null,
+      enabled: true,
+      play(freq, type, duration, delay = 0, vol = 0.14) {
+        if (!this.enabled) return;
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + duration);
+        } catch (e) {}
+      },
+      click() { this.play(520, 'sine', 0.08, 0, 0.1); },
+      correct() {
+        this.play(523.25, 'triangle', 0.14, 0, 0.18);
+        this.play(659.25, 'triangle', 0.14, 0.09, 0.18);
+        this.play(783.99, 'triangle', 0.25, 0.18, 0.2);
+      },
+      wrong() {
+        this.play(220, 'sawtooth', 0.18, 0, 0.14);
+        this.play(180, 'sawtooth', 0.26, 0.14, 0.14);
+      },
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.play(f, 'triangle', 0.22, i * 0.1, 0.2));
+      }
+    };
+
+    /* ==========================================================================
+       3. STATE MANAGEMENT & LOCAL STORAGE
+       ========================================================================== */
+    const SAVE_KEY = 'grade8_quest_web_v1';
+    let state = {
+      xp: 0,
+      coins: 50,
+      lives: 5,
+      maxLives: 5,
+      totalCorrect: 0,
+      completedStages: [],
+      sound: true
+    };
+
+    let session = {
+      subjectId: null,
+      stageId: null,
+      questions: [],
+      index: 0,
+      streak: 0,
+      earnedXp: 0,
+      earnedCoins: 0,
+      correctCount: 0,
+      answered: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+        AudioEngine.enabled = state.sound;
+      } catch (e) {}
+      syncUI();
+    }
+
+    function saveState() {
+      try {
+        state.sound = AudioEngine.enabled;
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      syncUI();
+    }
+
+    function syncUI() {
+      const level = Math.floor(state.xp / 100) + 1;
+      const xpPercent = state.xp % 100;
+      const rank = level >= 10 ? 'បណ្ឌិតថ្នាក់ទី៨' : level >= 5 ? 'អ្នកប្រាជ្ញវ័យក្មេង' : level >= 3 ? 'សិស្សឆ្នើម' : 'សិស្សពូកែថ្នាក់ទី៨';
+
+      document.getElementById('nav-level').textContent = level;
+      document.getElementById('nav-xp').textContent = `${state.xp} XP`;
+      document.getElementById('nav-coins').textContent = state.coins;
+      document.getElementById('nav-lives').textContent = state.lives;
+
+      document.getElementById('hero-level-badge').textContent = level;
+      document.getElementById('hero-rank-title').textContent = rank;
+      document.getElementById('hero-xp-text').textContent = `${state.xp} XP`;
+      document.getElementById('hero-xp-percent').textContent = `${xpPercent}%`;
+      document.getElementById('hero-xp-bar').style.width = `${xpPercent}%`;
+
+      document.getElementById('stat-completed-stages').textContent = state.completedStages.length;
+      document.getElementById('stat-total-correct').textContent = state.totalCorrect;
+      document.getElementById('stat-coins').textContent = state.coins;
+
+      const icon = document.getElementById('audio-icon');
+      icon.className = AudioEngine.enabled
+        ? 'fa-solid fa-volume-high text-xs text-emerald-400'
+        : 'fa-solid fa-volume-xmark text-xs text-slate-500';
+    }
+
+    function toggleAudio() {
+      AudioEngine.enabled = !AudioEngine.enabled;
+      if (AudioEngine.enabled) AudioEngine.click();
+      saveState();
+    }
+
+    /* ==========================================================================
+       4. VIEW NAVIGATION & RENDERING
+       ========================================================================== */
+    function showSection(name) {
+      AudioEngine.click();
+      ['landing', 'stages', 'quiz', 'result'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${name}`).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (name === 'landing') renderSubjectsGrid();
+      syncUI();
+    }
+
+    function renderSubjectsGrid() {
+      const grid = document.getElementById('subjects-grid');
+      grid.innerHTML = '';
+
+      SUBJECTS_DB.forEach(subj => {
+        const done = subj.stages.filter(st => state.completedStages.includes(st.id)).length;
+        const total = subj.stages.length;
+        const pct = Math.round((done / total) * 100);
+
+        const card = document.createElement('div');
+        card.className = 'neon-card rounded-3xl p-5 sm:p-6 cursor-pointer flex flex-col justify-between gap-4';
+        card.onclick = () => openStagesView(subj.id);
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${subj.gradient} flex items-center justify-center text-white text-2xl shadow-lg shrink-0">
+                <i class="fa-solid ${subj.icon}"></i>
+              </div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white">${subj.titleKm}</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">${subj.subtitle}</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-emerald-400 shrink-0">
+              ${done}/${total} វគ្គ
+            </span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>វឌ្ឍនភាពមុខវិជ្ជា</span>
+              <span class="font-bold text-slate-200">${pct}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${subj.gradient} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openStagesView(subjectId) {
+      const subj = SUBJECTS_DB.find(s => s.id === subjectId);
+      if (!subj) return;
+
+      session.subjectId = subjectId;
+      const done = subj.stages.filter(st => state.completedStages.includes(st.id)).length;
+
+      document.getElementById('stage-counter-pill').textContent = `${done}/${subj.stages.length} វគ្គឆ្លងផុត`;
+      document.getElementById('stage-header-icon').className = `w-14 h-14 rounded-2xl bg-gradient-to-br ${subj.gradient} flex items-center justify-center text-white text-2xl shadow-lg`;
+      document.getElementById('stage-header-icon').innerHTML = `<i class="fa-solid ${subj.icon}"></i>`;
+      document.getElementById('stage-header-title').textContent = subj.titleKm;
+      document.getElementById('stage-header-sub').textContent = subj.subtitle;
+
+      const list = document.getElementById('stages-container');
+      list.innerHTML = '';
+
+      subj.stages.forEach((st, idx) => {
+        const isDone = state.completedStages.includes(st.id);
+        const isUnlocked = idx === 0 || state.completedStages.includes(subj.stages[idx - 1].id);
+
+        const row = document.createElement('div');
+        row.className = `glass-box rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition ${
+          isUnlocked ? 'cursor-pointer hover:border-emerald-400/50' : 'opacity-60'
+        }`;
+
+        row.onclick = () => {
+          if (isUnlocked) {
+            beginQuiz(subjectId, st.id);
+          } else {
+            AudioEngine.wrong();
+            openModal('ដំណាក់កាលជាប់សោ 🔒', 'សូមឆ្លងកាត់ដំណាក់កាលមុនជាមុនសិន ដើម្បីដោះសោវគ្គនេះ!', false);
+          }
+        };
+
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-base shrink-0 ${
+              isDone
+                ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                : isUnlocked
+                  ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                  : 'bg-slate-800 text-slate-500 border border-slate-700'
+            }">
+              ${isDone ? '<i class="fa-solid fa-check"></i>' : isUnlocked ? (idx + 1) : '<i class="fa-solid fa-lock"></i>'}
+            </div>
+            <div>
+              <h4 class="font-bold text-sm sm:text-base text-white">${st.titleKm}</h4>
+              <p class="text-xs text-slate-400 font-sans mt-0.5">${st.titleEn} • ${st.questions.length} សំណួរ</p>
+            </div>
+          </div>
+          <div class="shrink-0">
+            ${
+              isUnlocked
+                ? `<span class="px-4 py-2 rounded-xl text-xs font-extrabold ${
+                    isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'btn-primary text-slate-950'
+                  }">${isDone ? 'លេងម្តងទៀត' : 'ចាប់ផ្តើម'}</span>`
+                : `<span class="text-xs text-slate-500 font-bold"><i class="fa-solid fa-lock"></i></span>`
+            }
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      showSection('stages');
+    }
+
+    /* ==========================================================================
+       5. QUIZ ENGINE
+       ========================================================================== */
+    function beginQuiz(subjectId, stageId) {
+      if (state.lives <= 0) {
+        AudioEngine.wrong();
+        openModal(
+          'អស់បេះដូងហើយ! ❤️',
+          'អ្នកត្រូវការបេះដូងយ៉ាងតិច ១ ដើម្បីលេង។ ចុចប៊ូតុងខាងក្រោមដើម្បីទទួលបេះដូងឥតគិតថ្លៃ ២ ភ្លាមៗ!',
+          true,
+          () => {
+            state.lives = 2;
+            saveState();
+            beginQuiz(subjectId, stageId);
+          },
+          'ទទួល 2 ❤️ ឥតគិតថ្លៃ'
+        );
+        return;
+      }
+
+      const subj = SUBJECTS_DB.find(s => s.id === subjectId);
+      const st = subj.stages.find(item => item.id === stageId);
+      if (!st) return;
+
+      session = {
+        subjectId,
+        stageId,
+        questions: [...st.questions],
+        index: 0,
+        streak: 0,
+        earnedXp: 0,
+        earnedCoins: 0,
+        correctCount: 0,
+        answered: false
+      };
+
+      showSection('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+      session.answered = false;
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-q-num').textContent = session.index + 1;
+      document.getElementById('quiz-q-total').textContent = total;
+      document.getElementById('quiz-progress').style.width = `${(session.index / total) * 100}%`;
+
+      const subj = SUBJECTS_DB.find(s => s.id === session.subjectId);
+      document.getElementById('quiz-subject-tag').textContent = subj ? subj.titleKm : 'ថ្នាក់ទី៨';
+      document.getElementById('quiz-question-km').textContent = q.qKm;
+      document.getElementById('quiz-question-en').textContent = q.qEn;
+
+      const streakPill = document.getElementById('quiz-streak-pill');
+      if (session.streak >= 2) {
+        streakPill.classList.remove('hidden');
+        streakPill.classList.add('flex');
+        document.getElementById('quiz-streak-text').textContent = `Combo x${session.streak}!`;
+      } else {
+        streakPill.classList.add('hidden');
+        streakPill.classList.remove('flex');
+      }
+
+      const optContainer = document.getElementById('quiz-options');
+      optContainer.innerHTML = '';
+      const khLetters = ['ក', 'ខ', 'គ', 'ឃ'];
+
+      q.options.forEach((text, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option w-full p-4 rounded-2xl flex items-center gap-3.5 text-left';
+        btn.onclick = () => checkAnswer(i, btn);
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center font-extrabold text-xs sm:text-sm text-emerald-400 shrink-0">
+            ${khLetters[i]}
+          </span>
+          <span class="text-sm sm:text-base font-semibold text-slate-100">${text}</span>
+        `;
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(chosenIdx, btnEl) {
+      if (session.answered) return;
+      session.answered = true;
+
+      const q = session.questions[session.index];
+      const buttons = document.querySelectorAll('#quiz-options button');
+      buttons.forEach(b => (b.disabled = true));
+
+      const fb = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-fb-title');
+      const fbReward = document.getElementById('quiz-fb-reward');
+      const fbExp = document.getElementById('quiz-fb-explanation');
+
+      if (chosenIdx === q.correct) {
+        AudioEngine.correct();
+        btnEl.classList.add('opt-correct');
+        session.streak++;
+        session.correctCount++;
+        state.totalCorrect++;
+
+        const xpGain = 15 + (session.streak >= 2 ? 5 : 0);
+        const coinGain = 5 + (session.streak >= 3 ? 5 : 0);
+        session.earnedXp += xpGain;
+        session.earnedCoins += coinGain;
+        state.xp += xpGain;
+        state.coins += coinGain;
+
+        fb.className = 'glass-box rounded-2xl p-5 border-l-4 border-emerald-400 space-y-3 animate-fade-up';
+        fbTitle.className = 'font-bold text-base text-emerald-400 flex items-center gap-2';
+        fbTitle.innerHTML = `<i class="fa-solid fa-circle-check"></i> ត្រឹមត្រូវ! ${session.streak >= 2 ? `(Combo x${session.streak}!)` : ''}`;
+        fbReward.textContent = `+${xpGain} XP • +${coinGain} Coins`;
+      } else {
+        AudioEngine.wrong();
+        btnEl.classList.add('opt-wrong');
+        buttons[q.correct].classList.add('opt-correct');
+        session.streak = 0;
+        state.lives = Math.max(0, state.lives - 1);
+
+        fb.className = 'glass-box rounded-2xl p-5 border-l-4 border-rose-500 space-y-3 animate-fade-up';
+        fbTitle.className = 'font-bold text-base text-rose-400 flex items-center gap-2';
+        fbTitle.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> មិនត្រឹមត្រូវទេ (-1 ❤️)`;
+        fbReward.textContent = '0 XP';
+      }
+
+      fbExp.textContent = q.explanation;
+      fb.classList.remove('hidden');
+      saveState();
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (state.lives <= 0) {
+        nextBtn.innerHTML = `<span>មើលលទ្ធផល (អស់បេះដូង)</span> <i class="fa-solid fa-flag-checkered"></i>`;
+      } else if (session.index + 1 >= session.questions.length) {
+        nextBtn.innerHTML = `<span>បញ្ចប់ដំណាក់កាល (Finish)</span> <i class="fa-solid fa-trophy"></i>`;
+      } else {
+        nextBtn.innerHTML = `<span>សំណួរបន្ទាប់ (Next Question)</span> <i class="fa-solid fa-arrow-right"></i>`;
+      }
+    }
+
+    function handleNextQuestion() {
+      AudioEngine.click();
+      if (state.lives <= 0) {
+        completeStage(false);
+        return;
+      }
+      session.index++;
+      if (session.index < session.questions.length) {
+        renderQuestion();
+      } else {
+        completeStage(true);
+      }
+    }
+
+    function completeStage(success) {
+      document.getElementById('quiz-progress').style.width = '100%';
+      const accuracy = Math.round((session.correctCount / session.questions.length) * 100);
+
+      if (success && session.correctCount > 0) {
+        AudioEngine.win();
+        triggerConfetti();
+        if (!state.completedStages.includes(session.stageId)) {
+          state.completedStages.push(session.stageId);
+          state.coins += 15;
+          session.earnedCoins += 15;
+        }
+        document.getElementById('res-title').textContent = 'អបអរសាទរ! ឆ្លងផុតវគ្គហើយ';
+        document.getElementById('res-subtitle').textContent = 'Stage Completed Successfully!';
+        document.getElementById('res-icon').className = 'fa-solid fa-trophy';
+      } else {
+        AudioEngine.wrong();
+        document.getElementById('res-title').textContent = 'ព្យាយាមម្តងទៀត!';
+        document.getElementById('res-subtitle').textContent = 'Out of Hearts • Try Again!';
+        document.getElementById('res-icon').className = 'fa-solid fa-heart-crack';
+      }
+
+      document.getElementById('res-xp').textContent = `+${session.earnedXp}`;
+      document.getElementById('res-coins').textContent = `+${session.earnedCoins}`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+
+      saveState();
+      showSection('result');
+    }
+
+    function returnToSubjectStages() {
+      if (session.subjectId) {
+        openStagesView(session.subjectId);
+      } else {
+        showSection('landing');
+      }
+    }
+
+    /* ==========================================================================
+       6. MODALS, HEART REFILL & CONFETTI
+       ========================================================================== */
+    function refillHearts() {
+      AudioEngine.click();
+      if (state.lives >= state.maxLives) {
+        openModal('បេះដូងពេញហើយ! ❤️', 'អ្នកមានបេះដូងពេញ (5/5) រួចរាល់ហើយ។', false);
+        return;
+      }
+      if (state.coins < 20) {
+        openModal('កាក់មិនគ្រប់គ្រាន់', 'អ្នកត្រូវការ 20 Coins ដើម្បីបំពេញបេះដូង។ សូមឆ្លើយសំណួរដើម្បីសន្សំកាក់បន្ថែម!', false);
+        return;
+      }
+      state.coins -= 20;
+      state.lives = state.maxLives;
+      AudioEngine.correct();
+      saveState();
+      openModal('ជោគជ័យ! ❤️', 'បេះដូងរបស់អ្នកត្រូវបានបំពេញពេញ 5/5 ឡើងវិញហើយ!', false);
+    }
+
+    function confirmExitQuiz() {
+      AudioEngine.click();
+      openModal('បោះបង់ការប្រកួត?', 'តើអ្នកពិតជាចង់ចាកចេញពីដំណាក់កាលនេះមែនទេ?', true, () => returnToSubjectStages(), 'ចាកចេញ');
+    }
+
+    function confirmResetData() {
+      AudioEngine.click();
+      openModal('កំណត់ទិន្នន័យឡើងវិញ?', 'ពិន្ទុ XP កាក់ និងវគ្គដែលបានដោះសោទាំងអស់នឹងត្រូវលុបចោល។', true, () => {
+        localStorage.removeItem(SAVE_KEY);
+        state = { xp: 0, coins: 50, lives: 5, maxLives: 5, totalCorrect: 0, completedStages: [], sound: true };
+        saveState();
+        showSection('landing');
+      }, 'លុបទិន្នន័យ');
+    }
+
+    function openModal(title, msg, showCancel = false, onOk = null, okText = 'យល់ព្រម') {
+      const overlay = document.getElementById('modal-overlay');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = msg;
+      const cancelBtn = document.getElementById('modal-cancel');
+      const okBtn = document.getElementById('modal-confirm');
+
+      cancelBtn.style.display = showCancel ? 'block' : 'none';
+      okBtn.textContent = okText;
+      okBtn.onclick = () => {
+        hideModal();
+        if (typeof onOk === 'function') onOk();
+      };
+      overlay.classList.remove('hidden');
+    }
+
+    function hideModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#10b981', '#34d399', '#fbbf24', '#38bdf8', '#f43f5e'];
+      const pieces = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        vy: Math.random() * 4 + 2.5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.5);
+          p.y += p.vy;
+          p.x += Math.sin(frame * 0.05 + p.phase) * 1.6;
+        });
+        frame++;
+        if (frame < 130) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderSubjectsGrid();
+    });
+  </script>
+</body>
+</html>
